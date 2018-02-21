@@ -6,7 +6,7 @@
 # windows
 ### windowsにchefインストール
 公式サイトから
-https://downloads.chef.io/chefdk
+https://downloads.chef.io/chefdk  
 windows2016、Architecture:x86_63のものをインストール&セットアップ
 
 ## 確認
