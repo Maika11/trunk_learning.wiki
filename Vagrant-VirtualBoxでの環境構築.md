@@ -51,8 +51,8 @@ Vagrant.configure("2") do |config|
 end
 ```
 ### テキストエディタがない場合 → vimを使います！
-`vim Vagarntfile`
-と叩くと、Vagrantfileの中身が見られます。
+`vim Vagarntfile`  
+と叩くと、Vagrantfileの中身が見られます。  
 "I"キーを押すとインサートモードになり、ファイルの編集ができます。  
 終わったらEscキーを押します。  
 そのまま":w"と叩くと上書き保存、":q"と叩くとvimを終了し、元のコマンドラインに戻ることができます。  
@@ -66,7 +66,7 @@ vimをもっと詳しく知りたい方はググってみてください。
 > Virtual Boxのバージョンが新しいと、この段階で動かない場合が見られる（5.2系）。
 5.1.22では動作確認済。なので、Virtual Boxをインストールするときは、バージョンに気をつけて！
 
-もしパスワードを聞かれたら、sudoのパスワードを入力する。  
+もしパスワードを聞かれたら、sudoのパスワードを入力。  
 終わったら、  
 `$ vagrant ssh`  
 でログインできるはず！！
@@ -109,7 +109,7 @@ $ echo $SHELL
 ```
 
 `$ vim .bashrc`  
-で、末尾に以下を追加する。
+で、末尾に以下を追加。
 ```
 export PATH="$HOME/.rbenv/bin:$PATH"
 eval "$(rbenv init -)"
@@ -133,6 +133,8 @@ $ which gem
 $ gem -v # 2.6.11くらい
 ```
 
+# rails new までの下準備
+## 下準備
 
 ## Mysqlのinstall
 `$ sudo apt-get install mysql-server`  
