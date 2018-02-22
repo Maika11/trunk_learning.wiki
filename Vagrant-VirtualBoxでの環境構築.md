@@ -135,18 +135,22 @@ $ gem -v # 2.6.11くらい
 
 # rails new までの下準備
 ## 下準備
+```
+$ sudo apt-get -y install libxslt-dev libxml2-dev
+$ echo install: --no-rdoc --no-ri >> .gemrc
+$ echo update:  --no-rdoc --no-ri >> .gemrc
+```
 
 ## Mysqlのinstall
 `$ sudo apt-get install mysql-server`  
 途中謎の画面になるが何も入力せずにenterを叩く  
   
-root loginができない。。。  
-以下で解決！！  
-
 ```
 $ mysql -uroot
 ERROR 1698 (28000): Access denied for user 'root'@'localhost'
 ```
+root loginができない。。。  
+以下で解決！！  
 
 ```
 $ sudo service mysql stop
@@ -159,49 +163,27 @@ $ sudo service mysql restart
 $ mysql -uroot #これでできるはず
 ```
 
-`$ echo 'create database trunk_development character set utf8;' | mysql -u root`  
-
 ## Bundler install
 ```
 $ rbenv exec gem install bundler
 $ rbenv rehash
 ```
 
+### gem の install
+共有ディレクトリにgemを入れると変な感じになる。
+`$ sudo mkdir /usr/local/src/bundles`  
+`$ sudo chown -R vagrant:vagrant /usr/local/src/bundles`
 
-## git clone
-以下のコマンドを入力。
-```
-$ git clone git@github.com:ryusukefuda/trunk-web.git
-```
-このコマンド後、エラーが出ない場合は、そのまま「$ cd trunk-web」へ。
-```
-Cloning into 'trunk-web'...
-Warning: Permanently added the RSA host key for IP address '192.30.255.113' to the list of known hosts.
-Permission denied (publickey).
-fatal: Could not read from remote repository.
 
-Please make sure you have the correct access rights
-and the repository exists.
-```
-もし、上記のようなエラーが出た場合は、まず、ブラウザで[https://github.com/ryusukefuda/trunk-web](https://github.com/ryusukefuda/trunk-web)を開き、右のほうにある「Clone or download」ボタンを押し、「Clone with HTTPS」のURLをコピー(command + C)する。その後、
-```
-$ git clone https://github.com/ryusukefuda/trunk-web.git #clone以降の記述は、先ほどコピーしたURL
-```
-その後は、以下のコマンド入力を続ける。
 
-```
-$ cd trunk-web
-$ sudo mkdir /usr/local/src/bundles
-$ sudo chown -R vagrant:vagrant /usr/local/src/bundles
-$ bundle install --path /usr/local/src/bundles/trunk-web
-```
 
+
+# 様々なエラー処理
 nokogiriというgemのinstallでerrorしたら、、、
 ```
 $ sudo gem install nokogiri
 $ bundle install --path /usr/local/src/bundles/trunk-web
 ```
-
 
 次はmysql2が入らない  
 `An error occurred while installing mysql2 (0.3.18), and Bundler cannot continue.`  
@@ -223,24 +205,6 @@ Make sure that `gem install rmagick -v '2.15.2'` succeeds before bundling.
 $ sudo apt-get install imagemagick libmagickcore-dev libmagickwand-dev
 $ bundle install --path /usr/local/src/bundles/trunk-web
 ```
-
-
-## DBにデータを入れる（本番サーバーからダウンロードします）
-```
-$ cd
-$ mysqldump -u deployer -p -h trunk.coxf5g0syb1x.ap-northeast-1.rds.amazonaws.com trunk_production > dump_trunk_production.sql
-# またはふださんからファイルをもらって、/vagrantにコピーした後に
-$ cd /vagrant/
-$ mysql -uroot -p trunk_development < [dumpファイル名]
-# パスを聞かれるが、そのままenter
-$ cd /trunk-web/
-$ bundle exec rake db:migrate
-# ugilfierでerrorがでるので、nodejsをインストール
-$ sudo apt-get install nodejs
-$ bundle exec rake db:migrate
-```
-
-これで完了  
 
 ## rails s
 `$ bundle exec rails s -b 0.0.0.0`  
