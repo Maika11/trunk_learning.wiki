@@ -55,18 +55,20 @@ end
 でログインできるはず！！
 
 # vagrant sshが終わったら
-## gitのinstall
+## 基本ライブラリのインストール
 ```
 $ sudo apt-get update
 $ sudo apt-get install -y libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev
-$ cd
+```
+
+## gitのinstall
+```
 $ wget https://www.kernel.org/pub/software/scm/git/git-2.5.1.tar.gz
 $ tar -zxf git-2.5.1.tar.gz
 $ cd git-2.5.1
 $ make prefix=/usr/local all
 $ sudo make prefix=/usr/local install
 $ which git
-$ sudo su -
 $ git --version
 $ apt install -y rbenv ruby-build ruby-dev
 $ exit
