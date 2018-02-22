@@ -1,16 +1,26 @@
 【TRUNK】仮想環境でrails serverするまで
 
+# Vagrant のインストール
+公式サイト  
+http://www.vagrantup.com/  
+上記公式サイトから、vagrantをダウンロードし、インストール。
+
+# VirtualBox のインストール
+公式サイト  
+https://www.virtualbox.org/  
+VirtualBox をダウンロードし、インストール。
+
 # Vagrant sshをするまで
 ## プロジェクトディレクトリの作成
+ここではrails_testという名前にしておきます。
 ```
-$ mkdir trunk
-$ cd trunk
+$ mkdir rails_test
+$ cd rails_test
 ```
-でディレクトリを作成し、その中へ移動する。
+でディレクトリを作成し、その中へ移動します。
 
-## vagrant box add
-### Ubuntuのダウンロード
-`$ vagrant box add ubuntu16.04 https://atlas.hashicorp.com/bento/boxes/ubuntu-16.04/versions/2.3.0/providers/virtualbox.box`
+## Ubuntuのダウンロード
+?????
 
 `$ vagrant box list`  
 でUbuntuが入ってる場合は必要なし。
@@ -24,10 +34,8 @@ A `Vagrantfile` has been placed in this directory.
 と出る。 
 
 ## Vagrantfileの編集
-`$ vim Vagrantfile`  
-と叩き、vimでVagrantfileを開く。
-
 ### 確認&修正
+以下のように編集する(コメントアウト部分は一部省略)。
 ```
 Vagrant.configure("2") do |config|
   
@@ -47,9 +55,9 @@ end
 `$ vagrant up`  
 
 > Virtual Boxのバージョンが新しいと、この段階で動かない場合が見られる（5.2系）。
-5.1.22で動きました。なので、Virtual Boxをインストールするときは、バージョンに気をつけて！
+5.1.22では動作確認済。なので、Virtual Boxをインストールするときは、バージョンに気をつけて！
 
-パスワードを聞かれるがsudoのパスワードを入力する。  
+もしパスワードを聞かれたら、sudoのパスワードを入力する。  
 終わったら、  
 `$ vagrant ssh`  
 でログインできるはず！！
