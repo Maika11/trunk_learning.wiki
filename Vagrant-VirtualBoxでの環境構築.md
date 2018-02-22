@@ -36,7 +36,7 @@ A `Vagrantfile` has been placed in this directory.
 
 ## Vagrantfileの編集
 ### 確認&修正
-以下のように編集する(コメントアウト部分は一部省略)。
+以下のように、テキストエディタ(AtomやEmacsなど)で編集します(コメントアウト部分は一部省略)。
 ```
 Vagrant.configure("2") do |config|
   
@@ -50,6 +50,14 @@ Vagrant.configure("2") do |config|
   
 end
 ```
+### テキストエディタがない場合 → vimを使います！
+`vim Vagarntfile`
+と叩くと、Vagrantfileの中身が見られます。
+"I"キーを押すとインサートモードになり、ファイルの編集ができます。  
+終わったらEscキーを押します。  
+そのまま":w"と叩くと上書き保存、":q"と叩くとvimを終了し、元のコマンドラインに戻ることができます。  
+vimをもっと詳しく知りたい方はググってみてください。
+
 
 ## vagrant up
 ### vagrantを立ち上げる
@@ -90,7 +98,7 @@ $ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-
 $ sudo apt install -y ruby-dev
 $ sudo apt-get install -y autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
 ```
-### gitでrbenvを入れる理由
+### ※gitでrbenvを入れる理由
 最新のrubyを入れようとした時にrbenvも最新版を持ってくる必要がある。
 その際、gitで入れておいた方が、masterを持ってきやすい。
 
@@ -122,20 +130,9 @@ $ ruby -v #これで2.4.1になることを確認
 # 2.4.1じゃない場合
 $ source ~/.bashrc #これで確認して2.4.1になっていたらok
 $ which gem 
-$ gem -v
+$ gem -v # 2.6.11くらい
 ```
 
-
-# trunk-webを持ってくる
-## 下準備
-以下を実行（すでにinstallされているかも）
-
-```
-$ sudo apt-get -y install libxslt-dev libxml2-dev
-$ echo install: --no-rdoc --no-ri >> .gemrc
-$ echo update:  --no-rdoc --no-ri >> .gemrc
-$ cd /vagrant/ #共有ディレクトリへ
-```
 
 ## Mysqlのinstall
 `$ sudo apt-get install mysql-server`  
