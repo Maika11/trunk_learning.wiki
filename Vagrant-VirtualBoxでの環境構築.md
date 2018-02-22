@@ -1,11 +1,12 @@
 【TRUNK】仮想環境でrails serverするまで
 
-# Vagrant のインストール
+# 下準備
+## Vagrant のインストール
 公式サイト  
 http://www.vagrantup.com/  
 上記公式サイトから、vagrantをダウンロードし、インストール。
 
-# VirtualBox のインストール
+## VirtualBox のインストール
 公式サイト  
 https://www.virtualbox.org/  
 VirtualBox をダウンロードし、インストール。
@@ -17,7 +18,7 @@ VirtualBox をダウンロードし、インストール。
 $ mkdir rails_test
 $ cd rails_test
 ```
-でディレクトリを作成し、その中へ移動します。
+でディレクトリを作成し、その中へ移動。
 
 ## Ubuntuのダウンロード
 ?????
@@ -78,40 +79,34 @@ $ make prefix=/usr/local all
 $ sudo make prefix=/usr/local install
 $ which git
 $ git --version
-$ apt install -y rbenv ruby-build ruby-dev
-$ exit
 ```
 
-## rbenvでRubyのInstall
-TRUNKのrubyは2.2.1  
-
-### aptでinstallしたrbenvを削除する方法
+## rbenv の Install
+ちょっと時間がかかりますが、気長に待ちましょう。
 ```
-$ rm -rf ~/.rbenv
-$ rm -rf /usr/local/bin/rbenv
-$ rm -rf /usr/local/Cellar/rbenv
-```
-
-```
-$ vagrant ssh
 $ cd
-$ sudo apt-get install -y libreadline-dev
-$ sudo su -
-$ git --version
 $ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
 $ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+$ sudo apt install -y ruby-dev
+$ sudo apt-get install -y autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
+```
+### gitでrbenvを入れる理由
+最新のrubyを入れようとした時にrbenvも最新版を持ってくる必要がある。
+その際、gitで入れておいた方が、masterを持ってきやすい。
+
+## rbenv で Ruby の install
+```
+$ sudo apt-get install -y libreadline-dev
 $ echo $SHELL
 ```
 
 `$ vim .bashrc`  
 で、末尾に以下を追加する。
-
 ```
 export PATH="$HOME/.rbenv/bin:$PATH"
 eval "$(rbenv init -)"
 export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"
 ```
-
 ```
 $ source ~/.bashrc #またはexit
 $ which rbenv
