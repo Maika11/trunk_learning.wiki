@@ -1,19 +1,21 @@
-【TRUNK】仮想環境でrails serverするまで
+仮想環境でrails serverするまで。  
+コマンドプロンプトから操作してください。  
 
-# 下準備
-## Vagrant のインストール
+## 下準備
+### Vagrant のインストール
 公式サイト  
 http://www.vagrantup.com/  
 上記公式サイトから、vagrantをダウンロードし、インストール。
 
-## VirtualBox のインストール
+### VirtualBox のインストール
 公式サイト  
 https://www.virtualbox.org/  
-VirtualBox をダウンロードし、インストール。
+VirtualBox をダウンロードし、インストール。  
+  
 
 # Vagrant sshをするまで
 ## プロジェクトディレクトリの作成
-ここではrails_testという名前にしておきます。
+ここではrails_testという名前で。
 ```
 $ mkdir rails_test
 $ cd rails_test
@@ -50,12 +52,12 @@ Vagrant.configure("2") do |config|
   
 end
 ```
-### テキストエディタがない場合 → vimを使います！
+### テキストエディタがない場合 → vim
 `vim Vagarntfile`  
-と叩くと、Vagrantfileの中身が見られます。  
-"I"キーを押すとインサートモードになり、ファイルの編集ができます。  
-終わったらEscキーを押します。  
-そのまま":w"と叩くと上書き保存、":q"と叩くとvimを終了し、元のコマンドラインに戻ることができます。  
+と叩くと、Vagrantfileの中身が見られる。  
+"I"キーを押すとインサートモードになり、ファイルの編集が可能に。  
+終わったらEscキーを押す。  
+そのまま `":w"` と叩くと上書き保存、 `":q"` と叩くとvimを終了し、元のコマンドラインに戻る。  
 vimをもっと詳しく知りたい方はググってみてください。
 
 
