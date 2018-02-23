@@ -170,32 +170,111 @@ $ rbenv rehash
 ```
 
 ### gem の install
-共有ディレクトリにgemを入れると変な感じになる。
-`$ sudo mkdir /usr/local/src/bundles`  
-`$ sudo chown -R vagrant:vagrant /usr/local/src/bundles`
+共有ディレクトリにgemを入れると変な感じになる。  
+```
+$ sudo mkdir /usr/local/src/bundles
+$ sudo chown -R vagrant:vagrant /usr/local/src/bundles
+```
+
+## ディレクトリの作成
+```
+$ cd /vagrant/ # 共有ディレクトリへ
+$ mkdir app_name
+$ cd app_name
+```
+
+## bundle init
+```
+$ bundle init
+```
+
+Gemfile を以下のように書き換える。
+```
+# frozen_string_literal: true
+source "https://rubygems.org"
+
+git_source(:github) {|repo_name| "https://github.com/#{repo_name}" }
+
+gem "rails", "5.1.1"
+```
+
+## bundle install
+```
+$ bundle install --path /usr/local/src/bundles/app_name --jobs=4
+$ bundle exec rails new -B -d mysql --skip-turbolinks --skip-test . # 上書きしますか？的なのが出るけど、enterでok
+$ vim Gemfile
+```  
+以下のように書き換える。  
+```
+source 'https://rubygems.org'
+
+git_source(:github) do |repo_name|
+  repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?("/")
+  "https://github.com/#{repo_name}.git"
+end
 
 
+# Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
+gem 'rails', '~> 5.1.1'
+# Use mysql as the database for Active Record
+gem 'mysql2', '>= 0.3.18', '< 0.5'
+# Use Puma as the app server
+gem 'puma', '~> 3.7'
+# Use SCSS for stylesheets
+gem 'sass-rails', '~> 5.0'
+# Use Uglifier as compressor for JavaScript assets
+gem 'uglifier', '>= 1.3.0'
+# See https://github.com/rails/execjs#readme for more supported runtimes
+gem 'therubyracer', platforms: :ruby
 
+# Use CoffeeScript for .coffee assets and views
+gem 'coffee-rails', '~> 4.2'
+# Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
+gem 'jbuilder', '~> 2.5'
+# Use Redis adapter to run Action Cable in production
+# gem 'redis', '~> 3.0'
+# Use ActiveModel has_secure_password
+# gem 'bcrypt', '~> 3.1.7'
 
+# Use Capistrano for deployment
+# gem 'capistrano-rails', group: :development
 
-# 様々なエラー処理
-nokogiriというgemのinstallでerrorしたら、、、
+group :development, :test do
+  # Call 'byebug' anywhere in the code to stop execution and get a debugger console
+  gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
+end
+
+group :development do
+  # Access an IRB console on exception pages or by using <%= console %> anywhere in the code.
+  gem 'web-console', '>= 3.3.0'
+  gem 'listen', '>= 3.0.5', '< 3.2'
+  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
+  gem 'spring'
+  gem 'spring-watcher-listen', '~> 2.0.0'
+end
+
+# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
+gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
+```
+
+## bundle install が正常に動けるまでのエラー処理
+### nokogiriというgemのinstallでerrorしたら、、、
 ```
 $ sudo gem install nokogiri
-$ bundle install --path /usr/local/src/bundles/trunk-web
+$ bundle install --path /usr/local/src/bundles/app_name
 ```
 
-次はmysql2が入らない  
+### mysql2が入らない  
 `An error occurred while installing mysql2 (0.3.18), and Bundler cannot continue.`  
 
 ```
 $ cd
-$ sudo apt-get install libmysql++-dev
-$ cd /vagrant/trunk-web/
-$ bundle install --path /usr/local/src/bundles/trunk-web
+$ sudo apt-get install libmysqlclient-dev
+$ gem install mysql2 -v '0.4.8'
+$ bundle install
 ```
 
-次はrmagickが入らない  
+### rmagickが入らない  
 ```
 An error occurred while installing rmagick (2.15.2), and Bundler cannot continue.
 Make sure that `gem install rmagick -v '2.15.2'` succeeds before bundling.
@@ -203,33 +282,21 @@ Make sure that `gem install rmagick -v '2.15.2'` succeeds before bundling.
 
 ```
 $ sudo apt-get install imagemagick libmagickcore-dev libmagickwand-dev
-$ bundle install --path /usr/local/src/bundles/trunk-web
+$ bundle install --path /usr/local/src/bundles/app_name
 ```
 
 ## rails s
+vagrant で起動したrailsアプリをブラウザで表示する。  
 `$ bundle exec rails s -b 0.0.0.0`  
 [http://0.0.0.0:3000/](http://0.0.0.0:3000/)  
-にアクセスすると、
-`couldn't find file 'jquery.ui.widget'`  
-とエラーになるので、以下を実行  
-`$ bundle exec rake attachinary:fetch_fileupload`  
+にアクセス。  
 
-これで完了です！  
-`$ bundle exec rails s -b 0.0.0.0`  
+これで下のような画面がでたら完了です！  
 
-
-# Mailcatcher
-## Mailcatcherとは
-開発環境で送信されるメールをすべてキャッチしてブラウザでみることができるやつです。  
-
-`$ bundle exec mailcatcher --http-ip=0.0.0.0`  
-を実行して、  
-[http://0.0.0.0:1080](http://0.0.0.0:1080)にアクセスしたら完了！  
 
 # 便利な小ネタ
-
 ## gitの管理はクライアント側で。
-githubとのやりとりは、vagrant側でなく、Mac側でやった方がよい。
+githubとのやりとりは、vagrant側でなく、Windows側でやった方がよい。
 アカウントをvagrant側で設定したり、公開鍵の登録とかが面倒なので。
 
 ## aliasを設定しよう
