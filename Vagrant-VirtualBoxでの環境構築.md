@@ -271,7 +271,14 @@ $ sudo gem install nokogiri
 $ bundle install --path /usr/local/src/bundles/app_name
 ```
   
-### mysql2が入らない  
+### therubyracerが入らないとき
+```
+$ sudo apt-get install build-essential g++
+$ gem install therubyracer -v '0.12.3' -- --with-v8-dir
+$ bundle install
+```
+  
+### mysql2が入らないとき  
 `An error occurred while installing mysql2 (0.3.18), and Bundler cannot continue.`  
 
 ```
@@ -281,7 +288,7 @@ $ gem install mysql2 -v '0.4.8'
 $ bundle install
 ```
   
-### rmagickが入らない  
+### rmagickが入らないとき  
 ```
 An error occurred while installing rmagick (2.15.2), and Bundler cannot continue.
 Make sure that `gem install rmagick -v '2.15.2'` succeeds before bundling.
