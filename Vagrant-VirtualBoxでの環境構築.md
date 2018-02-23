@@ -6,14 +6,14 @@
 公式サイト  
 http://www.vagrantup.com/  
 上記公式サイトから、vagrantをダウンロードし、インストール。
-
+  
 ### VirtualBox のインストール
 公式サイト  
 https://www.virtualbox.org/  
 VirtualBox をダウンロードし、インストール。  
   
 
-# Vagrant sshをするまで
+# Vagrant sshをするまで  
 ## プロジェクトディレクトリの作成
 ここではrails_testという名前で。
 ```
@@ -21,10 +21,10 @@ $ mkdir rails_test
 $ cd rails_test
 ```
 でディレクトリを作成し、その中へ移動。
-
+  
 ## Ubuntuのダウンロード
 ?????
-
+  
 `$ vagrant box list`  
 でUbuntuが入ってる場合は必要なし。
 
@@ -35,7 +35,7 @@ $ cd rails_test
 A `Vagrantfile` has been placed in this directory.
 ```
 と出る。 
-
+  
 ## Vagrantfileの編集
 ### 確認&修正
 以下のように、テキストエディタ(AtomやEmacsなど)で編集します(コメントアウト部分は一部省略)。
@@ -57,9 +57,13 @@ end
 と叩くと、Vagrantfileの中身が見られる。  
 "I"キーを押すとインサートモードになり、ファイルの編集が可能に。  
 終わったらEscキーを押す。  
-そのまま `":w"` と叩くと上書き保存、 `":q"` と叩くとvimを終了し、元のコマンドラインに戻る。  
+そのまま `:w` と叩くと上書き保存。  
+ `:q` と叩くとvimを終了し、元のコマンドラインに戻る。  
+  
 vimをもっと詳しく知りたい方はググってみてください。
-
+参考までに：  
+https://qiita.com/okamos/items/c97970ab34ff55ff3167#%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86
+  
 
 ## vagrant up
 ### vagrantを立ち上げる
@@ -67,19 +71,20 @@ vimをもっと詳しく知りたい方はググってみてください。
 
 > Virtual Boxのバージョンが新しいと、この段階で動かない場合が見られる（5.2系）。
 5.1.22では動作確認済。なので、Virtual Boxをインストールするときは、バージョンに気をつけて！
-
+  
 もしパスワードを聞かれたら、sudoのパスワードを入力。  
 終わったら、  
 `$ vagrant ssh`  
 でログインできるはず！！
 
+  
 # vagrant sshが終わったら
 ## 基本ライブラリのインストール
 ```
 $ sudo apt-get update
 $ sudo apt-get install -y libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev
 ```
-
+  
 ## gitのinstall
 ```
 $ wget https://www.kernel.org/pub/software/scm/git/git-2.5.1.tar.gz
@@ -90,7 +95,7 @@ $ sudo make prefix=/usr/local install
 $ which git
 $ git --version
 ```
-
+  
 ## rbenv の Install
 ちょっと時間がかかりますが、気長に待ちましょう。
 ```
@@ -103,7 +108,7 @@ $ sudo apt-get install -y autoconf bison build-essential libssl-dev libyaml-dev 
 ### ※gitでrbenvを入れる理由
 最新のrubyを入れようとした時にrbenvも最新版を持ってくる必要がある。
 その際、gitで入れておいた方が、masterを持ってきやすい。
-
+  
 ## rbenv で Ruby の install
 ```
 $ sudo apt-get install -y libreadline-dev
@@ -134,7 +139,7 @@ $ source ~/.bashrc #これで確認して2.4.1になっていたらok
 $ which gem 
 $ gem -v # 2.6.11くらい
 ```
-
+  
 # rails new までの下準備
 ## 下準備
 ```
@@ -142,7 +147,7 @@ $ sudo apt-get -y install libxslt-dev libxml2-dev
 $ echo install: --no-rdoc --no-ri >> .gemrc
 $ echo update:  --no-rdoc --no-ri >> .gemrc
 ```
-
+  
 ## Mysqlのinstall
 `$ sudo apt-get install mysql-server`  
 途中謎の画面になるが何も入力せずにenterを叩く  
@@ -164,7 +169,7 @@ $ sudo /usr/sbin/mysqld --initialize-insecure --user=mysql --datadir=/var/lib/my
 $ sudo service mysql restart
 $ mysql -uroot #これでできるはず
 ```
-
+  
 ## Bundler install
 ```
 $ rbenv exec gem install bundler
@@ -177,14 +182,14 @@ $ rbenv rehash
 $ sudo mkdir /usr/local/src/bundles
 $ sudo chown -R vagrant:vagrant /usr/local/src/bundles
 ```
-
+  
 ## ディレクトリの作成
 ```
 $ cd /vagrant/ # 共有ディレクトリへ
 $ mkdir app_name
 $ cd app_name
 ```
-
+  
 ## bundle init
 ```
 $ bundle init
@@ -199,7 +204,7 @@ git_source(:github) {|repo_name| "https://github.com/#{repo_name}" }
 
 gem "rails", "5.1.1"
 ```
-
+  
 ## bundle install
 ```
 $ bundle install --path /usr/local/src/bundles/app_name --jobs=4
@@ -258,14 +263,14 @@ end
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 ```
-
+  
 ## bundle install が正常に動けるまでのエラー処理
 ### nokogiriというgemのinstallでerrorしたら、、、
 ```
 $ sudo gem install nokogiri
 $ bundle install --path /usr/local/src/bundles/app_name
 ```
-
+  
 ### mysql2が入らない  
 `An error occurred while installing mysql2 (0.3.18), and Bundler cannot continue.`  
 
@@ -275,7 +280,7 @@ $ sudo apt-get install libmysqlclient-dev
 $ gem install mysql2 -v '0.4.8'
 $ bundle install
 ```
-
+  
 ### rmagickが入らない  
 ```
 An error occurred while installing rmagick (2.15.2), and Bundler cannot continue.
@@ -286,7 +291,7 @@ Make sure that `gem install rmagick -v '2.15.2'` succeeds before bundling.
 $ sudo apt-get install imagemagick libmagickcore-dev libmagickwand-dev
 $ bundle install --path /usr/local/src/bundles/app_name
 ```
-
+  
 ## rails s
 vagrant で起動したrailsアプリをブラウザで表示する。  
 `$ bundle exec rails s -b 0.0.0.0`  
@@ -295,12 +300,12 @@ vagrant で起動したrailsアプリをブラウザで表示する。
 
 これで下のような画面がでたら完了です！  
 
-
+  
 # 便利な小ネタ
 ## gitの管理はクライアント側で。
 githubとのやりとりは、vagrant側でなく、Windows側でやった方がよい。
 アカウントをvagrant側で設定したり、公開鍵の登録とかが面倒なので。
-
+  
 ## aliasを設定しよう
 
 以下をvagrant側の~/.bashrcの適当なところに貼り付け！
